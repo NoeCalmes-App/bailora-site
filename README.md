@@ -67,6 +67,10 @@ Le site promet moins que l'application ne fera, jamais l'inverse. L'assistant vo
 
 Le site sert aussi de site officiel de l'entreprise pour l'inscription au programme Apple Developer en organisation : Apple veut un site public, avec du vrai contenu, dont le domaine est associé à l'entité légale, et une adresse e-mail sur ce domaine. Le domaine porte le nom de l'app et non celui de l'entité, ce qui est normal : c'est le site qui fait le lien, par la ligne d'éditeur du pied de page et par les mentions légales.
 
+**Les liens du pied de page et du menu (Noé, 26 décembre 2026)** : ni « La société », ni « Supprimer mon compte ». La page de la société (`/societe`) existe toujours et s'ouvre depuis les Mentions légales et les CGU ; le nom de l'éditeur, dans la ligne du pied de page, mène aux Mentions légales. La page de suppression du compte garde son adresse (`/supprimer-compte`, celle à donner à Google Play) et s'ouvre depuis Support, les CGU et la Confidentialité : ne pas la renommer.
+
+**Le médiateur de la consommation** : les CGU disent seulement que le consommateur a le droit d'y recourir, sans repère « à compléter » (Noé n'en veut plus à l'écran). Quand l'éditeur aura choisi son médiateur, écrire son nom et son adresse dans l'article 12 des CGU.
+
 ## Publier
 
 1. **GitHub** → Settings → Pages : Source « GitHub Actions », Custom domain `bailora-app.fr`, puis cocher « Enforce HTTPS » quand la vérification DNS est passée. ⚠️ Activer Pages **avant** le premier push : sur un dépôt neuf, le déploiement échoue tant que la case n'est pas cochée. Le workflow `.github/workflows/deploy.yml` construit et déploie à chaque push sur `main`.

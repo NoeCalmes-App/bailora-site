@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { LegalLayout, Section, Liste, ACompleter } from '../components/LegalLayout'
+import { LegalLayout, Section, Liste } from '../components/LegalLayout'
 import { app, contact, editeur, SITE_URL } from '../config/site'
 
 /**
@@ -22,7 +22,7 @@ export default function Cgu() {
       intro={
         <p>
           Ces conditions régissent l'utilisation de l'application <strong>{app.nom}</strong> et du site{' '}
-          <strong>{domaine}</strong>, édités par {editeur.nomLegal}. Créer un compte dans l'application vaut
+          <strong>{domaine}</strong>, édités par <Link to="/societe">{editeur.nomLegal}</Link>. Créer un compte dans l'application vaut
           acceptation des présentes ; consulter le site vaut acceptation de leur partie qui le concerne.
         </p>
       }
@@ -159,9 +159,8 @@ export default function Cgu() {
       <Section titre="12. Droit applicable, litiges et contact">
         <p>
           Les présentes conditions sont soumises au droit français. En cas de litige, écrivez-nous d'abord : {email}.
-          Un consommateur peut aussi recourir gratuitement au médiateur de la consommation :{' '}
-          <ACompleter>nom et adresse du médiateur de la consommation choisi par {editeur.nomLegal}</ACompleter>. À
-          défaut d'accord, les tribunaux français sont compétents.
+          Un consommateur a aussi le droit de recourir gratuitement à un médiateur de la consommation. À défaut
+          d'accord, les tribunaux français sont compétents.
         </p>
       </Section>
     </LegalLayout>

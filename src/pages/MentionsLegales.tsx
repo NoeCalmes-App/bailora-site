@@ -80,6 +80,9 @@ export default function MentionsLegales() {
           </p>
         )}
         <p>
+          Présentation et contact : voir la page <Link to="/societe">la société</Link>.
+        </p>
+        <p>
           <strong>Directeur de la publication :</strong> {editeur.directeurPublication}.
         </p>
         <p>

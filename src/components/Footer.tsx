@@ -4,12 +4,10 @@ import { Logotype } from './Mark'
 import { ACompleter } from './LegalLayout'
 
 const liens = [
-  { label: 'La société', path: '/societe' },
   { label: 'Mentions légales', path: '/mentions-legales' },
   { label: 'Confidentialité', path: '/confidentialite' },
   { label: 'CGU', path: '/cgu' },
   { label: 'Support', path: '/support' },
-  { label: 'Supprimer mon compte', path: '/supprimer-compte' },
 ]
 
 /**
@@ -18,6 +16,12 @@ const liens = [
  * pour le compte développeur en organisation, et ce que la loi française
  * demande à tout site professionnel. Le détail complet est sur la page
  * Mentions légales.
+ *
+ * Les liens (Noé, 26 décembre 2026) : ni « La société », ni « Supprimer mon
+ * compte » ici. La page de la société s'ouvre depuis les Mentions légales et
+ * les CGU ; la page de suppression du compte garde son adresse
+ * (/supprimer-compte, celle donnée à Google Play) et s'ouvre depuis Support,
+ * les CGU et la Confidentialité.
  */
 export function Footer() {
   const annee = new Date().getFullYear()
@@ -44,7 +48,7 @@ export function Footer() {
         <div className="mt-10 border-t border-line pt-6 text-[13px] leading-relaxed text-ink-2">
           <p>
             {app.nom} est une application éditée par{' '}
-            <Link to="/societe" className="font-semibold text-ink underline-offset-2 hover:underline">
+            <Link to="/mentions-legales" className="font-semibold text-ink underline-offset-2 hover:underline">
               {editeur.nomLegal}
             </Link>
             ,{' '}

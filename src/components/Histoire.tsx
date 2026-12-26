@@ -72,7 +72,7 @@ export function Histoire() {
         </div>
 
         {/* deux étiquettes : ce que l'application vient de faire */}
-        <p className="absolute top-[28%] left-1/2 hidden -translate-x-[330px] items-center gap-2.5 rounded-card bg-surface px-4 py-3 text-[15px] leading-none font-extrabold shadow-float lg:flex" aria-hidden="true">
+        <p className="absolute top-[28%] left-1/2 hidden -translate-x-[300px] items-center gap-2.5 rounded-card bg-surface px-4 py-3 text-[15px] leading-none font-extrabold shadow-float lg:flex" aria-hidden="true">
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#dcefe1] text-[#1f6b3a]">
             <Check size={16} strokeWidth={3} />
           </span>

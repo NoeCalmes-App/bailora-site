@@ -12,15 +12,18 @@ export const SITE_URL: string = import.meta.env.VITE_SITE_URL ?? 'https://bailor
 
 export const app = {
   nom: 'Bailora',
-  /** La promesse, telle qu'elle est écrite sur l'écran d'accueil de l'app. */
-  accroche: ['Vos SCI,', 'enfin simples.'],
   /**
-   * Le sous-titre du hero. COURT, ET SANS JARGON : « SCI » et « baux » ne
-   * parlent qu'à ceux qui les emploient déjà, alors que cette phrase est la
-   * plus lue de tout le site. Elle dit d'abord le problème, puis qui le règle.
+   * La promesse (Noé, 26/12/2026) : « c'est l'app qui manque pour les gens qui
+   * ont des logements et des SCI ». Plus « Vos SCI, enfin simples » : la cible
+   * est quiconque loue un logement, pas seulement ceux qui ont une SCI.
    */
-  description:
-    "Louer un logement, c'est suivre les loyers, envoyer les quittances et garder chaque papier. Bailora fait tout ça depuis votre téléphone.",
+  accroche: ["L'app qui manquait", 'à vos locations.'],
+  /**
+   * Le sous-titre du hero. COURT : à qui l'application s'adresse (un
+   * logement, ou une SCI), ce qu'elle contient, et ce qu'on y gagne : du
+   * temps. Ce sont les mots de Noé (26 décembre 2026).
+   */
+  description: 'Un logement, ou une SCI\u00a0? Loyers, quittances, courriers et comptes\u00a0: tout est dedans. Vous gagnez du temps.',
   /** Une phrase pour les moteurs de recherche et les réseaux (moins de 160 caractères). */
   metaDescription:
     "Bailora suit vos loyers, prépare vos quittances et vos courriers et garde vos états des lieux. Toute la gestion de vos locations, sur votre téléphone.",

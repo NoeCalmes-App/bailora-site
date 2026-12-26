@@ -39,6 +39,8 @@ interface StoreButtonProps {
   icone: React.ReactNode
   principal: boolean
   store: string
+  /** Posé sur le dégradé de marque : le bouton principal devient clair, l'autre translucide. */
+  surMarque: boolean
 }
 
 // Empilés sur téléphone, côte à côte dès 640 px : deux « Bientôt disponible »
@@ -47,10 +49,14 @@ interface StoreButtonProps {
 const BASE =
   'inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-pill px-5 text-[15px] font-extrabold leading-none whitespace-nowrap transition-transform sm:w-auto sm:flex-1 md:flex-initial md:px-6'
 
-function StoreButton({ href, actif, icone, principal, store }: StoreButtonProps) {
-  const style = principal
-    ? 'fond-marque text-accent-ink shadow-raised'
-    : 'border border-line-strong bg-surface text-ink'
+function StoreButton({ href, actif, icone, principal, store, surMarque }: StoreButtonProps) {
+  const style = surMarque
+    ? principal
+      ? 'bg-surface text-ink shadow-raised'
+      : 'border border-white/40 bg-white/10 text-accent-ink'
+    : principal
+      ? 'fond-marque text-accent-ink shadow-raised'
+      : 'border border-line-strong bg-surface text-ink'
   if (!href) {
     return (
       <span className={`${BASE} ${style} cursor-default`} aria-disabled="true" title={`${store}, bientôt disponible`}>
@@ -72,11 +78,11 @@ function StoreButton({ href, actif, icone, principal, store }: StoreButtonProps)
   )
 }
 
-export function StoreButtons({ className = '' }: { className?: string }) {
+export function StoreButtons({ className = '', surMarque = false }: { className?: string; surMarque?: boolean }) {
   return (
     <div className={`flex w-full flex-col gap-3 sm:flex-row md:w-auto ${className}`}>
-      <StoreButton store="App Store" href={stores.appStore} actif="Télécharger sur l'App Store" icone={<AppleIcon />} principal />
-      <StoreButton store="Google Play" href={stores.googlePlay} actif="Disponible sur Google Play" icone={<GooglePlayIcon />} principal={false} />
+      <StoreButton store="App Store" href={stores.appStore} actif="Télécharger sur l'App Store" icone={<AppleIcon />} principal surMarque={surMarque} />
+      <StoreButton store="Google Play" href={stores.googlePlay} actif="Disponible sur Google Play" icone={<GooglePlayIcon />} principal={false} surMarque={surMarque} />
     </div>
   )
 }

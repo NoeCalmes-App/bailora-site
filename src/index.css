@@ -144,3 +144,97 @@ mark.a-completer {
 .fond-marque {
   background: linear-gradient(135deg, #5a2029, #7a2e3a 55%, #b05a3e 135%);
 }
+
+/* L'ACCUEIL DU 26 DÉCEMBRE 2026. Les écrans sont de VRAIES captures de
+   l'application (store/google-play/captures), au format 1 × 2 : le cadre
+   .phone-reel a donc sa propre silhouette (écran 326 × 652), les captures ne
+   sont ni rognées ni déformées. */
+.phone-reel {
+  --phone-w: min(336px, 40svh);
+  aspect-ratio: 352 / 678;
+}
+@media (max-width: 1023px) {
+  .phone-reel {
+    --phone-w: min(290px, 32svh);
+  }
+}
+/* Le téléphone arrive penché, comme dans le film, et se redresse quand sa
+   page est à l'écran. Celui du haut de page reste penché : c'est l'affiche. */
+.scene-tel {
+  perspective: 1400px;
+}
+.scene-tel > .phone {
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease;
+  transform: none;
+}
+.scene-tel.est-penche > .phone {
+  transform: rotateY(-20deg) rotateX(7deg) rotate(2.5deg);
+}
+.scene-tel.arrive > .phone {
+  transform: translateY(70px) rotateY(-26deg) rotateX(9deg) rotate(3deg);
+  opacity: 0;
+}
+.scene-tel.arrive.est-miroir > .phone {
+  transform: translateY(70px) rotateY(26deg) rotateX(9deg) rotate(-3deg);
+}
+/* La lumière d'une fenêtre sur le mur : quatre carreaux clairs, inclinés,
+   très doux. C'est le décor du film du lancement. */
+.lumiere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lumiere.est-miroir {
+  transform: scaleX(-1);
+}
+.lumiere > i {
+  position: absolute;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.15));
+  transform: skewX(-22deg) rotate(9deg);
+  filter: blur(7px);
+  border-radius: 6px;
+}
+/* La phrase d'une page : elle monte quand la page arrive à l'écran. */
+.histoire-texte {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.histoire-texte.est-affiche {
+  opacity: 1;
+  transform: none;
+}
+@keyframes descend {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-tel > .phone,
+  .histoire-texte {
+    transition: none;
+  }
+  .scene-tel.est-penche > .phone {
+    transform: none;
+  }
+}
+
+/* Un téléphone dont on ne montre que le haut : le bas se fond dans la page. */
+.phone-coupe {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent);
+  mask-image: linear-gradient(to bottom, #000 74%, transparent);
+}
+/* Les bulles de l'assistant : un dessin, pas une capture. */
+.bulle {
+  max-width: 86%;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.35;
+}

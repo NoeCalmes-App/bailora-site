@@ -1,8 +1,7 @@
 import { Header } from '../components/Header'
-import { Hero } from '../components/Hero'
-import { Features } from '../components/Features'
-import { Screenshots } from '../components/Screenshots'
-import { Cta } from '../components/Cta'
+import { Histoire } from '../components/Histoire'
+import { Gains } from '../components/Gains'
+import { Fin } from '../components/Fin'
 import { Footer } from '../components/Footer'
 import { usePageMeta } from '../lib/usePageMeta'
 
@@ -12,10 +11,9 @@ export default function Home() {
     <div className="min-h-screen bg-bg">
       <Header />
       <main>
-        <Hero />
-        <Features />
-        <Screenshots />
-        <Cta />
+        <Histoire />
+        <Gains />
+        <Fin />
       </main>
       <Footer />
     </div>

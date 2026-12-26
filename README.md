@@ -47,6 +47,18 @@ Une valeur vidée un jour s'affiche **en jaune** sur la page Mentions légales e
 - **Aucune modification n'est faite dans la maquette.** Tout ce que le site retire (la ligne « Assurance », les trois locataires) est masqué au moment de la capture. `landing-page/src/BailoraMockups.jsx` reste intact : c'est le livrable du client.
 - **Icône et libellé sur la même ligne.** Une icône SVG est un bloc qui ne rétrécit pas (règle globale d'`index.css`), donc centrée par construction. Le calage `.cale` vaut `0em` parce qu'Inter a l'axe optique équilibré : mesuré dans le navigateur, l'écart entre le centre des capitales et le centre de l'icône est de **0,04 px**. Changer de police se fera en changeant ce seul nombre.
 
+## L'accueil depuis le 26 décembre 2026
+
+Refait avec Noé. Ce qu'il a demandé : les **codes d'une page d'application** (ceux des sites de Plouff Habitudes et de WakeUp Alarme : on propose de télécharger en haut, on le redemande en bas, l'en-tête et le pied de page ne bougent pas), **très peu de texte**, dans la charte de Bailora. Une première idée, un immeuble dessiné étage par étage, était originale mais ne servait pas à faire télécharger : elle a été retirée.
+
+- **À qui le site parle** : à quiconque loue un logement, pas seulement à ceux qui ont une SCI (Noé : « c'est l'app qui manque pour les gens qui ont des logements et des SCI »). La promesse est donc **« L'app qui manquait à vos locations. »** (`app.accroche`, qui fait aussi le titre de l'onglet ; `index.html` porte la même phrase), et le sous-titre dit le gain : du temps. ⚠️ L'image de partage `public/og-image.jpg` dit encore « Vos SCI, enfin simples. » : à refaire en suivant la règle du JPEG plus haut.
+- **Le haut de page** (`src/components/Histoire.tsx`) : la promesse, une ligne, les deux boutons des boutiques, puis le téléphone devant une grande maison (là où WakeUp a son heure géante), dans la lumière d'une fenêtre (le décor du film du pack de lancement). L'écran est le vrai premier écran de l'application (`src/assets/reel/accueil.webp`, capture de la fiche Google Play, cadre `.phone-reel` au format 1 × 2). Rien au-dessus du titre, pas de « Faites défiler », pas de bouton dans l'en-tête.
+- **« Vous gagnez du temps »** (`src/components/Gains.tsx`) : quatre lignes le long d'un trait, un grand mot chacune (1 geste, 7 courriers, 1 question, 0 calcul), un titre, une phrase, un écran. Trois écrans sont de vraies captures, jamais celle du haut de page ; l'assistant est un dessin, avec la question et la réponse du film. L'assistant est donc montré, maintenant qu'il est dans l'application.
+- **La fin** (`src/components/Fin.tsx`) : le carton de fin du film (dégradé de marque, signe, « Reprenez la main sur vos locations. ») et, de nouveau, les deux boutons des boutiques.
+- **Ce que le site affirme est à l'écran**, dans la capture d'à côté. Aucun prix de l'application, aucune offre, aucun essai gratuit, alors que le film en parle : la règle n'a pas bougé.
+- **Ce qui ne sert plus mais reste dans le dépôt** : `Hero.tsx`, `Features.tsx`, `Screenshots.tsx`, `Cta.tsx`, `PhoneFrame.tsx` et `src/assets/screens/` (les écrans de la maquette). Les sections plus bas qui les décrivent valent pour eux ; pour revenir en arrière, il suffit de les remettre dans `src/pages/Home.tsx`.
+- Les animations s'éteignent avec le réglage « réduire les animations » du visiteur.
+
 ## Ce que le site ne dit pas
 
 Le site promet moins que l'application ne fera, jamais l'inverse. L'assistant vocal et la lecture automatique des justificatifs existent au cahier des charges et dans la maquette, mais ne figurent pas parmi les six fonctionnalités affichées : six cartes est le maximum lisible. Ils s'ajouteront quand l'app sortira.

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
-import { app, contact, editeur } from '../config/site'
+import { app, editeur } from '../config/site'
 import { Logotype } from './Mark'
-import { ACompleter } from './LegalLayout'
 
 const liens = [
   { label: 'Mentions légales', path: '/mentions-legales' },
@@ -11,17 +10,16 @@ const liens = [
 ]
 
 /**
- * Le pied de page nomme l'ÉDITEUR LÉGAL. Ce n'est pas de la décoration : c'est
- * ce qui associe ce domaine à l'entité qui publie l'app, ce qu'Apple vérifie
- * pour le compte développeur en organisation, et ce que la loi française
- * demande à tout site professionnel. Le détail complet est sur la page
- * Mentions légales.
+ * Le pied de page ne porte plus la ligne « Bailora est une application éditée
+ * par… » (Noé, 26 décembre 2026) : il garde le copyright au nom de l'éditeur
+ * légal et le lien « Mentions légales », où toute l'identité de l'éditeur est
+ * écrite (ce qu'Apple vérifie pour le compte développeur en organisation, et
+ * ce que la loi demande).
  *
- * Les liens (Noé, 26 décembre 2026) : ni « La société », ni « Supprimer mon
- * compte » ici. La page de la société s'ouvre depuis les Mentions légales et
- * les CGU ; la page de suppression du compte garde son adresse
- * (/supprimer-compte, celle donnée à Google Play) et s'ouvre depuis Support,
- * les CGU et la Confidentialité.
+ * Les liens : ni « La société », ni « Supprimer mon compte » ici. La page de
+ * la société s'ouvre depuis les Mentions légales et les CGU ; la page de
+ * suppression du compte garde son adresse (/supprimer-compte, celle donnée à
+ * Google Play) et s'ouvre depuis Support, les CGU et la Confidentialité.
  */
 export function Footer() {
   const annee = new Date().getFullYear()
@@ -46,19 +44,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-line pt-6 text-[13px] leading-relaxed text-ink-2">
-          <p>
-            {app.nom} est une application éditée par{' '}
-            <Link to="/mentions-legales" className="font-semibold text-ink underline-offset-2 hover:underline">
-              {editeur.nomLegal}
-            </Link>
-            ,{' '}
-            {editeur.formeJuridique ? editeur.formeJuridique.toLowerCase() : <ACompleter>forme juridique</ACompleter>}, SIREN{' '}
-            {editeur.siren || <ACompleter>SIREN</ACompleter>}. Contact :{' '}
-            <a href={`mailto:${contact.email}`} className="font-semibold text-ink underline-offset-2 hover:underline">
-              {contact.email}
-            </a>
-          </p>
-          <p className="mt-1.5 text-ink-3">
+          <p className="text-ink-3">
             © {annee} {editeur.nomLegal}. Tous droits réservés.
           </p>
           <p className="mt-1.5 text-ink-3">

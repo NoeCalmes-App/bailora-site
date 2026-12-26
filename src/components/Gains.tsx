@@ -5,7 +5,7 @@ import exercice from '../assets/reel/exercice.webp'
 
 /**
  * « VOUS GAGNEZ DU TEMPS » (26 décembre 2026) : quatre lignes, le long d'un
- * trait, un grand mot chacune (là où le site de WakeUp Alarme a ses heures) :
+ * trait à points (dès la tablette), un grand mot chacune (là où le site de WakeUp Alarme a ses heures) :
  * 1 geste, 7 courriers, 1 question, 0 calcul. Un titre, une phrase, un écran.
  *
  * CE QUE CHAQUE LIGNE AFFIRME EST DANS L'APPLICATION : trois écrans sont de
@@ -31,7 +31,7 @@ function Assistant() {
       <div className="mt-4 flex flex-col gap-2.5">
         <p className="bulle fond-marque self-end font-semibold text-accent-ink">Qui n'a pas payé&nbsp;?</p>
         <p className="bulle self-start bg-surface-2 text-ink">Thomas Girard&nbsp;: 1&nbsp;060&nbsp;€, en retard depuis le 6 novembre.</p>
-        <p className="bulle fond-marque self-end font-semibold text-accent-ink">Combien j'ai encaissé ce mois-ci&nbsp;?</p>
+        <p className="bulle fond-marque self-end font-semibold text-accent-ink">Combien j'ai encaissé ce mois&#8209;ci&nbsp;?</p>
         <p className="bulle self-start bg-surface-2 text-ink">1&nbsp;350&nbsp;€ reçus, sur 2&nbsp;410&nbsp;€ attendus.</p>
       </div>
     </div>
@@ -85,14 +85,14 @@ function Ligne({ ligne, miroir }: { ligne: (typeof lignes)[number]; miroir: bool
   }, [])
 
   return (
-    <li ref={ref} className="relative grid items-center gap-8 lg:grid-cols-2 lg:gap-24">
-      <span className="absolute top-1/2 left-1/2 hidden h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-4 ring-accent/20 lg:block" aria-hidden="true" />
-      <div className={`histoire-texte text-center lg:text-left ${vue ? 'est-affiche' : ''} ${miroir ? 'lg:order-2' : ''}`}>
-        <p className="font-display text-[3.6rem] leading-none font-bold tracking-[-0.02em] text-accent tabular-nums md:text-[4.6rem]">{ligne.mot}</p>
-        <h3 className="mt-4 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.01em] text-balance md:text-[2.4rem]">{ligne.titre}</h3>
-        <p className="mx-auto mt-3 max-w-md text-[17px] leading-relaxed text-balance text-ink-2 lg:mx-0">{ligne.texte}</p>
+    <li ref={ref} className="relative grid items-center gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
+      <span className="absolute top-1/2 left-1/2 hidden h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-4 ring-accent/20 md:block" aria-hidden="true" />
+      <div className={`histoire-texte text-center md:text-left ${vue ? 'est-affiche' : ''} ${miroir ? 'md:order-2' : ''}`}>
+        <p className="font-display text-[3.6rem] leading-none font-bold tracking-[-0.02em] text-accent tabular-nums md:text-[3.3rem] lg:text-[4.6rem]">{ligne.mot}</p>
+        <h3 className="mt-4 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.01em] text-balance md:text-[1.75rem] lg:text-[2.4rem]">{ligne.titre}</h3>
+        <p className="mx-auto mt-3 max-w-md text-[17px] leading-relaxed text-balance text-ink-2 md:mx-0">{ligne.texte}</p>
       </div>
-      <div className={`histoire-texte ${vue ? 'est-affiche' : ''} ${miroir ? 'lg:order-1' : ''}`} style={{ transitionDelay: '0.12s' }}>
+      <div className={`histoire-texte ${vue ? 'est-affiche' : ''} ${miroir ? 'md:order-1' : ''}`} style={{ transitionDelay: '0.12s' }}>
         {ligne.visuel}
       </div>
     </li>
@@ -107,8 +107,8 @@ export function Gains() {
           Vous gagnez du temps, <span className="text-accent">chaque mois.</span>
         </h2>
         <div className="relative mt-12 md:mt-20">
-          <span className="absolute top-4 bottom-4 left-1/2 hidden w-px bg-line-strong lg:block" aria-hidden="true" />
-          <ol className="flex flex-col gap-16 lg:gap-24">
+          <span className="absolute top-4 bottom-4 left-1/2 hidden w-px bg-line-strong md:block" aria-hidden="true" />
+          <ol className="flex flex-col gap-16 md:gap-20 lg:gap-24">
             {lignes.map((l, i) => (
               <Ligne key={l.mot} ligne={l} miroir={i % 2 === 1} />
             ))}

@@ -26,6 +26,10 @@ export function Lumiere({ miroir = false, className = '' }: { miroir?: boolean; 
 }
 
 export function Histoire() {
+  // la description tient en deux phrases ; la première finit par son point d'interrogation
+  const coupe = app.description.indexOf('?') + 1
+  const qui = app.description.slice(0, coupe)
+  const quoi = app.description.slice(coupe).trim()
   return (
     <section className="relative overflow-hidden bg-bg-deep">
       <Lumiere />
@@ -34,7 +38,10 @@ export function Histoire() {
           {app.accroche[0]}
           <em className="text-accent">{app.accroche[1]}</em>
         </h1>
-        <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-balance text-ink-2 md:text-[20px]">{app.description}</p>
+        {/* deux phrases : à qui on parle, puis ce que fait l'application. Une ligne chacune dès la tablette. */}
+        <p className="mx-auto mt-5 max-w-3xl text-[17px] leading-relaxed text-balance text-ink-2 md:text-[20px]">
+          {qui} <span className="md:block">{quoi}</span>
+        </p>
         <div className="mt-7 flex justify-center">
           <StoreButtons />
         </div>

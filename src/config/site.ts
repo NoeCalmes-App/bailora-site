@@ -19,11 +19,13 @@ export const app = {
    */
   accroche: ["L'app qui manquait", 'à vos locations.'],
   /**
-   * Le sous-titre du hero. COURT : à qui l'application s'adresse (un
-   * logement, ou une SCI), ce qu'elle contient, et ce qu'on y gagne : du
-   * temps. Ce sont les mots de Noé (26 décembre 2026).
+   * Le sous-titre du hero. DEUX PHRASES COURTES, sans liste (Noé, 26 décembre
+   * 2026 : une liste était « trop longue ») : à qui l'application s'adresse,
+   * puis ce qu'elle fait, elle réunit tout. Le détail et le gain de temps sont
+   * dits juste en dessous, par la section suivante. Le haut de page coupe la
+   * description après le point d'interrogation : garder cette forme.
    */
-  description: 'Un logement, ou une SCI\u00a0? Loyers, quittances, courriers et comptes\u00a0: tout est dedans. Vous gagnez du temps.',
+  description: 'Vous louez des logements, peut\u2011être avec une SCI\u00a0? Tout est réuni dans Bailora.',
   /** Une phrase pour les moteurs de recherche et les réseaux (moins de 160 caractères). */
   metaDescription:
     "Bailora suit vos loyers, prépare vos quittances et vos courriers et garde vos états des lieux. Toute la gestion de vos locations, sur votre téléphone.",

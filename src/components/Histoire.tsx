@@ -47,8 +47,9 @@ export function Histoire() {
           className="absolute top-0 left-1/2 h-[640px] w-[1000px] max-w-none -translate-x-1/2 max-sm:h-[420px] max-sm:w-[656px]"
           aria-hidden="true"
         >
-          <rect x="690" y="70" width="64" height="150" rx="6" fill="#7a2e3a" fillOpacity="0.12" />
-          <path d="M500 14 965 332h-92v308H127V332H35Z" fill="#7a2e3a" fillOpacity="0.12" />
+          {/* UNE seule forme, comme une icône : la cheminée fait partie de la maison (Noé, 26/12/2026).
+              Deux formes superposées se voyaient l'une dans l'autre. */}
+          <path d="M500 14 690 144V78h64v110l211 144h-92v308H127V332H35Z" fill="#7a2e3a" fillOpacity="0.12" strokeLinejoin="round" />
         </svg>
 
         <div className="scene-tel absolute top-[58px] left-1/2 -translate-x-1/2 sm:top-[84px]">

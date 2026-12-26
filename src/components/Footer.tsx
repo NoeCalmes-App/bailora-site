@@ -7,6 +7,7 @@ const liens = [
   { label: 'Confidentialité', path: '/confidentialite' },
   { label: 'CGU', path: '/cgu' },
   { label: 'Support', path: '/support' },
+  { label: 'Supprimer mon compte', path: '/supprimer-compte' },
 ]
 
 /**
@@ -16,10 +17,10 @@ const liens = [
  * écrite (ce qu'Apple vérifie pour le compte développeur en organisation, et
  * ce que la loi demande).
  *
- * Les liens : ni « La société », ni « Supprimer mon compte » ici. La page de
- * la société s'ouvre depuis les Mentions légales et les CGU ; la page de
- * suppression du compte garde son adresse (/supprimer-compte, celle donnée à
- * Google Play) et s'ouvre depuis Support, les CGU et la Confidentialité.
+ * Les liens : pas de « La société » ici (elle s'ouvre depuis les Mentions
+ * légales et les CGU). « Supprimer mon compte » y est (Noé l'a remis le
+ * 26 décembre 2026) : la page garde son adresse, /supprimer-compte, celle
+ * donnée à Google Play.
  */
 export function Footer() {
   const annee = new Date().getFullYear()

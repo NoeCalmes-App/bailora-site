@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { flushSync } from 'react-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { app } from '../config/site'
 import { Logotype } from './Mark'
@@ -13,6 +14,19 @@ const liens = [
 export function Header() {
   const [ouvert, setOuvert] = useState(false)
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+
+  // « Télécharger l'application » (menu mobile, Noé, 28/12/2026) : descend au
+  // bloc de téléchargement de la fin de l'accueil, celui des deux boutons des
+  // boutiques. Depuis une autre page, on revient à l'accueil avec #telecharger
+  // et c'est l'accueil qui descend (src/pages/Home.tsx). Le menu se ferme
+  // AVANT de mesurer (flushSync) : ouvert, il pousse la page vers le bas, et
+  // le défilement dépassait le bloc de toute sa hauteur.
+  function telecharger() {
+    flushSync(() => setOuvert(false))
+    if (pathname === '/') document.getElementById('telecharger')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    else navigate('/#telecharger')
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur">
@@ -59,6 +73,13 @@ export function Header() {
               </li>
             ))}
           </ul>
+          <button
+            type="button"
+            onClick={telecharger}
+            className="fond-marque mt-2 mb-1 flex h-12 w-full items-center justify-center rounded-pill px-5 text-[15px] font-extrabold leading-none text-accent-ink shadow-raised"
+          >
+            <span className="cale">Télécharger l'application</span>
+          </button>
         </nav>
       )}
     </header>

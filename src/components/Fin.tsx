@@ -12,7 +12,7 @@ import { Lumiere } from './Histoire'
  */
 export function Fin() {
   return (
-    <section className="bg-bg text-ink">
+    <section id="telecharger" className="scroll-mt-20 bg-bg text-ink">
       <div className="mx-auto max-w-6xl px-5 pb-16 md:px-8 md:pb-24">
         <div className="fond-marque relative overflow-hidden rounded-[28px] px-6 py-14 text-center text-accent-ink shadow-float md:px-10 md:py-20">
           <Lumiere className="opacity-[0.13]" />

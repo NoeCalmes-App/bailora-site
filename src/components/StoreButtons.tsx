@@ -43,11 +43,23 @@ interface StoreButtonProps {
   surMarque: boolean
 }
 
-// Empilés sur téléphone, côte à côte dès 640 px : deux « Bientôt disponible »
-// ne tiennent pas sur une ligne de 375 px, et un libellé raccourci
-// (« App Store ») promettrait un lien qui n'existe pas encore.
+// SUR UNE LIGNE PARTOUT (Noé, 29/12/2026). Sur téléphone, le libellé est court et
+// sur deux étages, comme les badges des boutiques : « Bientôt sur » puis le nom
+// du store. Il ne promet donc toujours rien que le lien ne tienne pas.
 const BASE =
-  'inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-pill px-5 text-[15px] font-extrabold leading-none whitespace-nowrap transition-transform sm:w-auto sm:flex-1 md:flex-initial md:px-6'
+  'inline-flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2.5 rounded-pill px-3 max-[359px]:gap-1.5 max-[359px]:px-1.5 text-[15px] font-extrabold leading-none whitespace-nowrap transition-transform sm:h-12 sm:px-5 md:flex-initial md:px-6'
+
+function Libelle({ store, court, long }: { store: string; court: string; long: string }) {
+  return (
+    <>
+      <span className="text-left sm:hidden">
+        <span className="block text-[11px] font-semibold opacity-80">{court}</span>
+        <span className="mt-1 block text-[16px] max-[359px]:text-[14px]">{store}</span>
+      </span>
+      <span className="cale hidden sm:inline">{long}</span>
+    </>
+  )
+}
 
 function StoreButton({ href, actif, icone, principal, store, surMarque }: StoreButtonProps) {
   const style = surMarque
@@ -61,7 +73,7 @@ function StoreButton({ href, actif, icone, principal, store, surMarque }: StoreB
     return (
       <span className={`${BASE} ${style} cursor-default`} aria-disabled="true" title={`${store}, bientôt disponible`}>
         {icone}
-        <span className="cale">Bientôt disponible</span>
+        <Libelle store={store} court="Bientôt sur" long="Bientôt disponible" />
       </span>
     )
   }
@@ -73,14 +85,14 @@ function StoreButton({ href, actif, icone, principal, store, surMarque }: StoreB
       className={`${BASE} ${style} hover:-translate-y-0.5 active:translate-y-0`}
     >
       {icone}
-      <span className="cale">{actif}</span>
+      <Libelle store={store} court="Télécharger sur" long={actif} />
     </a>
   )
 }
 
 export function StoreButtons({ className = '', surMarque = false }: { className?: string; surMarque?: boolean }) {
   return (
-    <div className={`flex w-full flex-col gap-3 sm:flex-row md:w-auto ${className}`}>
+    <div className={`flex w-full gap-2.5 sm:gap-3 md:w-auto ${className}`}>
       <StoreButton store="App Store" href={stores.appStore} actif="Télécharger sur l'App Store" icone={<AppleIcon />} principal surMarque={surMarque} />
       <StoreButton store="Google Play" href={stores.googlePlay} actif="Disponible sur Google Play" icone={<GooglePlayIcon />} principal={false} surMarque={surMarque} />
     </div>

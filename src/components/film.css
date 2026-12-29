@@ -1,0 +1,79 @@
+/* Le lecteur du film (Film.tsx) : celui de noecalmes.fr, en bordeaux. */
+.film {
+  position: relative;
+  width: min(1100px, calc(100vw - 24px));
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #ede3d4;
+  box-shadow: 0 0 0 1px rgba(122, 46, 58, 0.12), 0 30px 70px -20px rgba(90, 32, 41, 0.42);
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.film video,
+.film-affiche {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film video { cursor: pointer; }
+.film-affiche { pointer-events: none; transition: opacity 0.4s ease; }
+.film.a-image .film-affiche { opacity: 0; }
+.film:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; background: #000; }
+.film:fullscreen video { object-fit: contain; }
+
+.film button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.film button:focus-visible,
+.film [role='slider']:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+/* Avant le départ, et à la fin */
+.film-lancer {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  color: #fff; background: rgba(60, 20, 27, 0.14);
+}
+.film-rond {
+  display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%;
+  background: linear-gradient(135deg, #5a2029, #7a2e3a 55%, #b05a3e 135%);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.4), 0 14px 34px -8px rgba(90, 32, 41, 0.7);
+  transition: transform 0.2s ease;
+}
+.film-lancer:hover .film-rond { transform: scale(1.06); }
+.film-rond svg { width: 26px; height: 26px; margin-left: 3px; }
+.film-mot { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; background: rgba(60, 20, 27, 0.78); font-size: 14px; font-weight: 700; line-height: 1; }
+
+/* À la fin, le logo, l'offre et les boutiques restent lisibles : une simple pastille en haut */
+.film-lancer.est-fini { justify-content: flex-start; padding-top: 3.5%; background: none; }
+.film-lancer.est-fini .film-rond { display: none; }
+.film-lancer.est-fini .film-mot { background: rgba(255, 255, 255, 0.94); color: #5a2029; }
+
+.film-barre {
+  position: absolute; inset: auto 0 0; z-index: 3;
+  display: flex; align-items: center; gap: 4px; padding: 30px 8px 6px; color: #fff;
+  background: linear-gradient(to top, rgba(60, 20, 27, 0.72), rgba(60, 20, 27, 0.26) 55%, transparent);
+  pointer-events: none;
+}
+.film-barre > * { pointer-events: auto; }
+.film-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 7px; min-width: 38px; height: 38px; border-radius: 999px; transition: background 0.2s ease; }
+.film-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.film-btn svg { width: 19px; height: 19px; }
+.film-btn.est-muet { padding: 0 12px 0 9px; background: rgba(255, 255, 255, 0.22); font-size: 12px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.film-piste { flex: 1; min-width: 40px; height: 30px; display: flex; align-items: center; cursor: pointer; touch-action: none; }
+.film-piste > span { width: 100%; height: 4px; overflow: hidden; border-radius: 4px; background: rgba(255, 255, 255, 0.32); }
+.film-piste i { display: block; height: 100%; border-radius: inherit; background: #e79a7c; transform: scaleX(0); transform-origin: 0 50%; }
+
+@media (min-width: 640px) {
+  .film { border-radius: 24px; width: min(1100px, calc(100vw - 72px)); }
+  .film-rond { width: 88px; height: 88px; }
+  .film-rond svg { width: 34px; height: 34px; }
+  .film-mot { font-size: 16px; padding: 10px 18px; }
+  .film-barre { gap: 10px; padding: 56px 18px 14px; }
+  .film-btn { min-width: 42px; height: 42px; }
+  .film-btn.est-muet { font-size: 14px; padding: 0 16px 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-affiche, .film-rond { transition: none; }
+}

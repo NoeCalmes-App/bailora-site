@@ -3,9 +3,9 @@ import { Film } from './Film'
 import { StoreButtons } from './StoreButtons'
 
 /**
- * LE HAUT DE LA PAGE. Depuis le 29 décembre 2026 (Noé) : la promesse, les deux
+ * LE HAUT DE LA PAGE. Depuis le 29 décembre 2026 (Noé) : la promesse, une phrase, les deux
  * boutons des boutiques, puis LE FILM (avant les boutons sur téléphone), qui part tout seul au premier
- * défilement (Film.tsx). La phrase sous le titre, la maison et le téléphone
+ * défilement (Film.tsx). La maison et le téléphone
  * sont partis : le film montre et dit déjà tout ça.
  *
  * Rien au-dessus du titre, pas de « Faites défiler », pas de bouton dans
@@ -23,6 +23,10 @@ export function Lumiere({ miroir = false, className = '' }: { miroir?: boolean; 
 }
 
 export function Histoire() {
+  // la description tient en deux phrases ; la première finit par son point d'interrogation
+  const coupe = app.description.indexOf('?') + 1
+  const qui = app.description.slice(0, coupe)
+  const quoi = app.description.slice(coupe).trim()
   return (
     <section className="relative overflow-hidden bg-bg-deep pb-14 md:pb-20">
       <Lumiere />
@@ -32,6 +36,10 @@ export function Histoire() {
           {app.accroche[0]}
           <em className="text-accent">{app.accroche[1]}</em>
         </h1>
+        {/* deux phrases : à qui on parle, puis ce que fait l'application. Une ligne chacune dès la tablette. */}
+        <p className="mt-4 max-w-3xl px-5 text-[17px] leading-relaxed text-balance text-ink-2 md:text-[20px]">
+          {qui} <span className="md:block">{quoi}</span>
+        </p>
         <div className="order-2 mt-8 flex w-full justify-center px-5 md:order-1 md:mt-6">
           <StoreButtons />
         </div>

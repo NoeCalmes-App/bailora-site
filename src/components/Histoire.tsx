@@ -36,8 +36,8 @@ export function Histoire() {
           {app.accroche[0]}
           <em className="text-accent">{app.accroche[1]}</em>
         </h1>
-        {/* deux phrases : à qui on parle, puis ce que fait l'application. Une ligne chacune dès la tablette. */}
-        <p className="mt-4 max-w-3xl px-5 text-[17px] leading-relaxed text-balance text-ink-2 md:text-[20px]">
+        {/* à qui on parle, puis ce que fait l'application. Pas sur téléphone : le film commence par la même phrase, et il remonte. */}
+        <p className="mt-4 hidden max-w-3xl px-5 text-[20px] leading-relaxed text-balance text-ink-2 md:block">
           {qui} <span className="md:block">{quoi}</span>
         </p>
         <div className="order-2 mt-8 flex w-full justify-center px-5 md:order-1 md:mt-6">

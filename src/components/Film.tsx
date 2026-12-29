@@ -8,7 +8,8 @@ import './film.css'
  *
  * - Il part TOUT SEUL au premier défilement, dès qu'on en voit la moitié. Il
  *   essaie d'abord AVEC le son ; si le navigateur refuse (toujours le cas sur
- *   iPhone sans un geste), il part muet, avec « Activer le son ». Refusé même
+ *   iPhone sans un geste), il part muet, avec « Activer le son », et prend le son
+ *   au premier geste dans la page. Refusé même
  *   muet : l'affiche reste, avec « Lancer la vidéo ».
  * - Avant de partir, l'affiche porte déjà le bouton de lecture : un clic lance
  *   le film avec le son.
@@ -119,11 +120,31 @@ export function Film() {
       if (!document.hidden) decider()
       else if (!v.paused && v.muted) v.pause()
     }
+    // LE SON PAR DÉFAUT (Noé, 29/12/2026) : parti muet parce que le navigateur l'exigeait,
+    // il prend le son au premier geste, où que ce soit dans la page (un doigt, un clic, une touche).
+    const surGeste = (e: Event) => {
+      if (sonMis.current || !veutJouer.current || v.paused || !v.muted) return
+      if (e.target instanceof Node && boite.current?.contains(e.target)) return // le lecteur s'en occupe
+      if (navigator.userActivation && !navigator.userActivation.isActive) return // un défilement n'est pas un geste
+      v.muted = false
+      if (v.currentTime < 5) v.currentTime = 0
+      v.play()
+        .then(() => {
+          sonMis.current = true
+        })
+        .catch(() => {
+          v.muted = true
+          jouer()
+        })
+    }
+    const gestes = ['click', 'touchend', 'keydown'] as const
+    gestes.forEach(g => document.addEventListener(g, surGeste))
     const surPlein = () => setPlein(Boolean(document.fullscreenElement))
     document.addEventListener('visibilitychange', auRetour)
     document.addEventListener('fullscreenchange', surPlein)
     return () => {
       clearTimeout(minuteur)
+      gestes.forEach(g => document.removeEventListener(g, surGeste))
       guet.disconnect()
       window.removeEventListener('scroll', surDefilement)
       document.removeEventListener('visibilitychange', auRetour)

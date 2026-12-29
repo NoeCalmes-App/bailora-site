@@ -4,7 +4,7 @@ import { StoreButtons } from './StoreButtons'
 
 /**
  * LE HAUT DE LA PAGE. Depuis le 29 décembre 2026 (Noé) : la promesse, les deux
- * boutons des boutiques, puis LE FILM, qui part tout seul au premier
+ * boutons des boutiques, puis LE FILM (avant les boutons sur téléphone), qui part tout seul au premier
  * défilement (Film.tsx). La phrase sous le titre, la maison et le téléphone
  * sont partis : le film montre et dit déjà tout ça.
  *
@@ -26,17 +26,18 @@ export function Histoire() {
   return (
     <section className="relative overflow-hidden bg-bg-deep pb-14 md:pb-20">
       <Lumiere />
-      <div className="relative mx-auto max-w-4xl px-5 pt-10 text-center md:px-8 md:pt-12">
-        <h1 className="promesse font-display text-[2.7rem] leading-[1.03] font-bold tracking-[-0.02em] md:text-[4.2rem]">
+      {/* sur téléphone, le film passe AVANT les boutons (Noé, 29/12/2026) ; dès la tablette, après */}
+      <div className="relative flex flex-col items-center pt-10 text-center md:pt-12">
+        <h1 className="promesse max-w-4xl px-5 font-display text-[2.7rem] leading-[1.03] font-bold tracking-[-0.02em] md:text-[4.2rem]">
           {app.accroche[0]}
           <em className="text-accent">{app.accroche[1]}</em>
         </h1>
-        <div className="mt-6 flex justify-center">
+        <div className="order-2 mt-8 flex w-full justify-center px-5 md:order-1 md:mt-6">
           <StoreButtons />
         </div>
-      </div>
-      <div className="relative mt-8 md:mt-10">
-        <Film />
+        <div className="order-1 mt-7 w-full text-left md:order-2 md:mt-10">
+          <Film />
+        </div>
       </div>
     </section>
   )

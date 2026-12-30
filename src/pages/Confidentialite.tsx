@@ -19,7 +19,7 @@ export default function Confidentialite() {
     <LegalLayout
       titre="Politique de confidentialité"
       description={`Ce que l'application ${app.nom} et le site ${domaine} font de vos données : ce qui est collecté, où, par qui, combien de temps, et vos droits.`}
-      miseAJour="3 novembre 2026"
+      miseAJour="30 décembre 2026"
       intro={
         <p>
           Cette politique concerne l'application <strong>{app.nom}</strong> (iPhone et Android) et le site{' '}
@@ -50,8 +50,9 @@ export default function Confidentialite() {
           items={[
             <>
               <strong>Votre compte</strong> : adresse e-mail, prénom et nom, mot de passe (gardé chiffré par notre
-              fournisseur d'authentification, jamais lisible par nous). Avec « Continuer avec Google », Google nous
-              transmet votre nom et votre adresse e-mail.
+              fournisseur d'authentification, jamais lisible par nous). Avec « Continuer avec Google » ou « Se connecter
+              avec Apple », le service choisi nous transmet votre nom et votre adresse e-mail. Avec Apple, vous
+              pouvez masquer votre adresse : nous recevons alors une adresse relais, qui vous fait suivre nos e-mails.
             </>,
             <>
               <strong>Votre activité de bailleur</strong> : vos sociétés (nom, SIREN, adresse, IBAN), vos logements,
@@ -126,8 +127,8 @@ export default function Confidentialite() {
               de l'assistant, à partir de la question et des éléments du dossier qu'elle demande.
             </>,
             <>
-              <strong>Apple et Google</strong> : le paiement de l'abonnement, dans leur boutique, selon leurs propres
-              conditions.
+              <strong>Apple et Google</strong> : la connexion avec votre compte Apple ou Google si vous la choisissez,
+              et le paiement de l'abonnement, dans leur boutique, selon leurs propres conditions.
             </>,
             <>
               <strong>{hebergeur.nom}</strong> : l'hébergement du site {domaine}.

@@ -7,9 +7,11 @@ import { app, contact, editeur, SITE_URL } from '../config/site'
  *
  * C'est l'adresse que l'app ouvre sous « Créer mon compte » (lib/donnees/
  * liens.dart, dépôt bailora-app) et que Google Play et l'App Store lisent. Les
- * prix et la durée d'essai sont ceux de l'app (lib/donnees/formules.dart) : un
- * changement là-bas se reporte ici le même jour. Le prix qui fait foi est
- * celui affiché par la boutique au moment de souscrire.
+ * limites des formules et la durée d'essai sont celles de l'app
+ * (lib/donnees/formules.dart) : un changement là-bas se reporte ici le même
+ * jour. AUCUN MONTANT ICI (décision de Noé, 01/01/2027) : les prix peuvent
+ * évoluer, celui qui fait foi est celui affiché par la boutique au moment de
+ * souscrire.
  */
 export default function Cgu() {
   const domaine = SITE_URL.replace(/^https?:\/\//, '')
@@ -18,7 +20,7 @@ export default function Cgu() {
     <LegalLayout
       titre="Conditions générales d'utilisation"
       description={`Conditions d'utilisation de l'application ${app.nom} et du site ${domaine} : compte, essai gratuit, abonnement, résiliation, responsabilité.`}
-      miseAJour="3 novembre 2026"
+      miseAJour="1er janvier 2027"
       intro={
         <p>
           Ces conditions régissent l'utilisation de l'application <strong>{app.nom}</strong> et du site{' '}
@@ -58,9 +60,9 @@ export default function Cgu() {
               engagement.
             </>,
             <>
-              Ensuite, <strong>deux formules mensuelles</strong> : Particulier, 19 € par mois (1 société, 5 logements
-              au total) ; Professionnel, 39 € par mois (10 sociétés, 30 logements au total). Les prix sont TTC ; le
-              prix affiché par la boutique au moment de souscrire fait foi.
+              Ensuite, <strong>deux formules mensuelles</strong> : Particulier (1 société, 5 logements au total) et
+              Professionnel (10 sociétés, 30 logements au total). Le prix de chaque formule, TTC, est affiché dans
+              l'application et par la boutique avant de souscrire ; c'est ce prix qui fait foi.
             </>,
             <>
               L'abonnement se souscrit dans l'application et se paie par <strong>l'App Store ou Google Play</strong>,
